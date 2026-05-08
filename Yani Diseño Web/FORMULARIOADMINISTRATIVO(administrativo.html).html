@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Administrativo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Registro de Acceso 
+    Administrativo</h2>
+        
+        <input type="text" id="nombre"
+    placeholder="Nombre completo" required>
+ 
+        <input type="text" id="cedulaCarnet"
+    placeholder="Número de cédula o carnet"
+    required>
+
+        <input type="text" id="cargo"
+    placeholder="Cargo" required>
+
+        <input type="text" id="area"
+    placeholder="Área" required>
+
+        <label>Fecha:</label>
+        <input type="time" id="hora"
+    required>
+
+         <button
+    onclick="guardarAdministrativo()">Guarda
+    r Registro</button>
+
+        <br><br>
+        <a href="menu.html">Volver al menú</
+    a>  
+    </div>
+
+    <script>
+    function guardarAdministrativo() {
+        let nombre =
+    document.getElementById("nombre").value;
+        let cedula =
+    document.getElementById("cedulaCarnet").
+    value;
+        let cargo =
+    document.getElementById("cargo").value;
+        let area =
+    document.getElementById("area").value;
+        let fecha =
+    document.getElementById("fecha").value;
+        let hora =
+    document.getElementById("hora").value;
+
+        if(nombre === "" || cedula === "" ||
+    cargo === "" || area === || fecha ===
+    "" || hora === ""){
+            alert("Todos los campos son obligatorios");
+                     return;
+    }
+    
+    alert("Registro Administrativo guardado correctamente");
+
+    document.getElementById("nombre").value
+    = "";
+
+    document.getElementById("cedullaCarnet").value
+    = "";
+
+    document.getElementById("cargo").value
+    = "";
+
+    document.getElementById("area").value
+    = "";
+
+    document.getElementById("fecha").value =
+    "";
+
+    document.getElementById("hora").value =
+    "";
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Estudiante</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Registro de Acceso Estudiante</
+    h2>
+
+        <input type="text" id="nombre"
+    placeholder="Nombre completo" required>
+
+        <input type="text" id="cedulaCarnet"
+    placeholder="Número de cédula o carnet"
+    required>
+        
+        <label>Año:</label>
+        <select id="anio" required>
+            <option value="">Seleccione
+    año</option>
+            <option value="1er Año">1er
+    Año</option>
+            <option value="2do Año">2do
+    Año</option>
+            <option value="3er Año">3er
+    Año</option>   
+            <option value="4to Año">4to
+    Año</option>
+            <option value="5to Año">5to 
+    Año</option>
+        </select>
+        
+        <input type="text" id="clase"
+    placeholder="Clase" required>
+
+         <input type="text" id="asunto"
+    placeholder="Asunto" required>
+
+        <label>Trámite:</label>
+        <select id="tramite" required>
+            <option value="">Selecione
+    trámite</option>
+            <option value="Clase">Clase</
+    option>
+            <option 
+    value="Constancia">Constancia</option>
+            <option value="Pago">Pago</
+    option>
+            <option
+     value="Matrícula">Matrícula</option>
+             <option value="Otro">Otro</
+    option>
+        </select>
+
+        <label>Fecha:</label>
+        <input type="date" id="fecha"
+    required>
+
+         <label>Hora:</label>
+         <input type="time" id="hora"
+    required>
+
+        <button
+    onclick="guardarEstudiante()">Guardar
+    Registro</button>
+        
+        <br><br>
+        <a href="menu.html">Volver al menú</
+    a>
+    </div>
+
+    <script>
+    function guardarEstudiante() {
+        let nombre =
+    document.getElementById("nombre").value;
+        let cedula = 
+    document.getElementById("cedulaCarnet").value;
+        let anio = 
+    document.getElementById("anio").value;
+        let clase = 
+    document.getElementById("clase").value;
+        let asunto = 
+    document.getElementById("asunto").value;
+        let tramite = 
+    document.getElementById("tramite").value
+    ;
+        let fecha =
+    document.getElementById("fecha").value;
+        let hora = 
+    document.getElementById("hora").value;
+        if(nombre === "" || cedula === "" || 
+    anio === "" || clase === "" || asunto
+    === "" || tramite === "" || fecha === ""
+    || hora === ""){
+        alert("Todos los campos son obligatorios");
+                       return;
+    }
+
+    /* Condiciones según la pizarra */
+     if(tramite === "Clase" && clase ===
+    ""){
+
+        alert("Debe especificar la clase");
+
+                  return;
+    }
+        
+     if(tramite === "Matricula" && asunto
+    === ""){
+        alert("Debe de indicar el asunto del trámite");
+                        return;
+      }
+     
+      alert("Registro Estudiantil guardado correctamente");
+
+      document.getElementById("nombre").value
+    ="";
+    document.getElementById("cedulaCarnet").
+    value = "";
+    document.getElementById("anio").value =
+    "";
+    document.getElementById("clase").value =
+    "";
+    document.getElementById("asunto").value
+    ="";
+    document.getElementById("tramite").value
+    ="";
+    document.getElementById("fecha").value =
+    "";
+    document.getElementById("hora").value =
+    "";
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Otros</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Registro de Acceso - Otros</h2>
+
+        <input type="text" id="nombre"
+    placeholder="Nombre completo" required>
+
+        <input type="text" id="cedula"
+    placeholder="Número de cédula" required>
+
+        <label>Área a la que se dirige:</
+    label>
+        <select id="area" required>
+            <option value="">Selecione 
+    área</option>
+            <option value="Registro 
+    Académico">Registro Académico</option>
+           <option
+     value="Administración">Administración</
+     option>
+             <option 
+    value="Dirección">Dirección</option>
+            <option value="Caja">Caja</
+    option>
+            <option 
+    value="Biblioteca">Biblioteca</option>   
+            <option 
+    value="Docencia">Docencia</option>
+            <option value="Otro">Otro</
+    option>
+        </select>
+     
+        <label>Fecha:</label>
+        <input type="date" id="fecha"
+    required>
+
+        <label>Hora:</label>
+        <input type="time" id="hora"
+    required>
+
+        <button
+    onclick="guardarOtros()">Guardar
+    Registro</button>
+
+        <br><br>
+        <a href="menu.html">Volver al menú</
+    a>
+    </div>
+
+    <script>
+    function guardarOtros() {
+        let nombre =
+    document.getElementById("nombre").value;
+        let cedula = 
+    document.getElementById("cedula").value;
+        let area = 
+    document.getElementById("area").value;
+        let fecha =
+    document.getElementById("fecha").value;
+        let hora = 
+    document.getElementById("hora").value;
+     
+        if(nombre === "" || cedula === "" ||
+    area === "" || fecha === "" || hora ===
+    ""){
+        alert("Todos los campos son obligatorios");
+                        return;
+    }
+    
+    if(cedula.length <10){
+        alert("Ingrese un número de cédula válido");
+              return;
+    }
+
+    alert("Registro de visitante guardado correctamente");
+
+    document.getElementById("nombre").value
+    = "";
+    document.getElementById("cedula").value
+    = "";
+    document.getElementById("area").value =
+    "";
+    document.getElementById("fecha").value = 
+    "";
+    document.getElementById("hora").value = 
+    "";
+}
+    </script>
+</body>
+</html>
